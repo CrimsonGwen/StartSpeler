@@ -1,0 +1,20 @@
+name: StartSpeler
+
+services:
+    sql_server:
+        image: mcr.microsoft.com/mssql/server:2025-latest
+        container_name: project_startspeler
+        restart: unless-stopped
+        environment:
+          ACCEPT_EULA: Y
+          MSSQL_SA_PASSWORD: startspeler!dev26
+          MSSQL_PID: Developer
+        ports:
+        - 0.0.0.0:1435:1433
+        volumes:
+        - type: volume
+          source: data
+          target: /var/opt/mssql
+
+volumes:
+  data:
