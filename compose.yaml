@@ -1,0 +1,17 @@
+services:
+  mariadb:
+    image: mariadb
+    container_name: startspeler
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: ${DB_NAME}
+      MARIADB_USER: ${DB_USER}
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD}
+    ports:
+      - "3306:3306"
+    volumes:
+      - mariadata:/var/lib/mysql
+
+volumes:
+  mariadata:
