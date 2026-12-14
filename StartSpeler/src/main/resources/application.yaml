@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: StartSpeler
+
+  datasource:
+    url: jdbc:mariadb://${DB_HOST}:${DB_PORT:3306}/${DB_NAME}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
